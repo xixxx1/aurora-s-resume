@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Long | Marketing Specialist Portfolio</title>
+    <style>
+        /* --- 核心变量与暗黑模式基调 --- */
+        :root {
+            --bg-color: #000000;
+            --card-bg: rgba(22, 22, 23, 0.6);
+            --text-main: #f5f5f7;
+            --text-sub: #86868b;
+            --accent-purple: #bf5af2;
+            --neon-glow: rgba(191, 90, 242, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            perspective: 1px;
+            transform-style: preserve-3d;
+        }
+
+        /* --- 视差流动背景效果 --- */
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(191, 90, 242, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 122, 255, 0.05) 0%, transparent 50%),
+                #000000;
+            pointer-events: none;
+        }
+
+        /* --- 导航栏 (Apple 风格流体玻璃) --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 22px;
+            height: 48px;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, var(--text-sub) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 12px;
+            margin-left: 24px;
+            transition: color 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        nav a.nav-linkedin {
+            color: #0a66c2;
+            font-weight: 600;
+            border: 1px solid rgba(10, 102, 194, 0.4);
+            padding: 4px 12px;
+            border-radius: 12px;
+            background: rgba(10, 102, 194, 0.1);
+        }
+        nav a.nav-linkedin:hover {
+            background: #0a66c2;
+            color: #fff;
+            border-color: #0a66c2;
+        }
+
+        /* --- 通用页面布局 --- */
+        section {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 120px 22px 60px 22px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 50px;
+            background: linear-gradient(180deg, #fff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Hero 首屏区 --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 48px;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--accent-purple);
+            letter-spacing: -0.5px;
+            margin-bottom: 24px;
+            text-shadow: 0 0 20px rgba(191, 90, 242, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 700;
+            letter-spacing: -2.5px;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+
+        .hero .tagline {
+            font-size: 20px;
+            color: var(--text-sub);
+            max-width: 600px;
+            line-height: 1.4;
+            margin-bottom: 35px;
+        }
+
+        /* 头像容器 */
+        .hero-avatar-wrapper {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-avatar {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .avatar-glow {
+            position: absolute;
+            width: 224px;
+            height: 224px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid var(--accent-purple);
+            z-index: 1;
+            box-shadow: 0 0 25px var(--neon-glow);
+            animation: avatarPulse 4s infinite ease-in-out;
+        }
+
+        @keyframes avatarPulse {
+            0%, 100% { transform: scale(1); opacity: 0.4; filter: blur(2px); }
+            50% { transform: scale(1.03); opacity: 0.8; filter: blur(4px); }
+        }
+
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0a66c2 0%, #004182 100%);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(10, 102, 194, 0.3);
+        }
+
+        .linkedin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(10, 102, 194, 0.5);
+        }
+
+        .linkedin-btn svg { margin-right: 8px; fill: currentColor; }
+
+        /* --- Apple液态玻璃卡片 --- */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px) saturate(200%);
+            -webkit-backdrop-filter: blur(30px) saturate(200%);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .card-title h3 { font-size: 22px; font-weight: 600; }
+        .card-title p { color: var(--text-sub); font-size: 14px; margin-top: 4px; }
+        .card-date { color: var(--text-sub); font-size: 14px; text-align: right; }
+
+        .card-body ul { list-style: none; }
+        .card-body li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            color: #d2d2d7;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .card-body li::before { content: "•"; position: absolute; left: 0; color: var(--accent-purple); }
+
+        /* --- 便当盒卡片网格 (Bento Grid) --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .bento-card {
+            background: #0a0a0c;
+            border: 1px solid rgba(191, 90, 242, 0.15);
+            border-radius: 22px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            animation: neonPulse 6s infinite ease-in-out;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(191, 90, 242, 0.05); border-color: rgba(191, 90, 242, 0.15); }
+            50% { box-shadow: 0 0 30px rgba(191, 90, 242, 0.2); border-color: rgba(191, 90, 242, 0.4); }
+        }
+
+        .bento-card.flagship-card {
+            border: 1px solid rgba(191, 90, 242, 0.35);
+            background: linear-gradient(180deg, #0d0d11 0%, #050507 100%);
+        }
+
+        .bento-card.wide { grid-column: span 2; }
+        .bento-card.full-width { grid-column: span 3; }
+
+        .bento-card:hover {
+            transform: scale(1.012);
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 45px var(--neon-glow);
+        }
+
+        .bento-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+        .bento-tag {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(191, 90, 242, 0.15);
+            color: var(--accent-purple);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(191, 90, 242, 0.3);
+        }
+
+        .bento-tag.flagship-tag {
+            background: linear-gradient(90deg, rgba(191, 90, 242, 0.3) 0%, rgba(0, 122, 255, 0.3) 100%);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .bento-link-badge {
+            font-size: 12px;
+            color: #0a66c2;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .bento-card:hover .bento-link-badge { opacity: 1; text-decoration: underline; }
+
+        .bento-title { font-size: 26px; font-weight: 600; margin-bottom: 14px; letter-spacing: -0.5px; line-height: 1.2; }
+        .bento-desc { color: var(--text-sub); font-size: 15px; line-height: 1.63; }
+        
+        .bento-highlights { margin-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 14px; }
+        .bento-highlights p { font-size: 14px; color: #e8e8ed; margin-bottom: 8px; line-height: 1.5; }
+        .bento-highlights strong { color: var(--accent-purple); }
+
+        .testimonial-block {
+            margin-top: 18px;
+            padding: 14px 16px;
+            background: rgba(10, 102, 194, 0.05);
+            border-left: 3px solid #0a66c2;
+            border-radius: 4px;
+        }
+        .testimonial-label { font-size: 12px; color: var(--text-sub); font-style: italic; margin-bottom: 5px; letter-spacing: 0.5px; }
+        .testimonial-quote { font-size: 14px; color: #e8e8ed; line-height: 1.5; font-weight: 400; }
+        .testimonial-author { color: #0a66c2; font-size: 12px; font-weight: 600; margin-top: 4px; display: block; }
+
+        /* --- 个人能力展示 --- */
+        .skills-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .skill-group h3 { font-size: 17px; font-weight: 600; margin-bottom: 15px; color: var(--accent-purple); }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #e8e8ed;
+            transition: all 0.3s;
+        }
+        .skill-tag:hover { background: #fff; color: #000; transform: translateY(-2px); }
+
+        /* --- Footer --- */
+        footer { text-align: center; padding: 60px 22px; color: var(--text-sub); font-size: 12px; border-top: 1px solid var(--glass-border); }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; height: auto; padding-top: 100px; text-align: center; justify-content: center; }
+            .hero h1 { font-size: 44px; }
+            .hero h2 { font-size: 24px; }
+            .hero .tagline { margin: 0 auto 30px auto; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-card.wide, .bento-card.full-width { grid-column: span 1; }
+            .skills-container { grid-template-columns: 1fr; }
+            .card-header { flex-direction: column; }
+            .card-date { text-align: left; margin-top: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="parallax-bg"></div>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Aurora Long</div>
+            <nav>
+                <a href="#experience">工作经历</a>
+                <a href="#projects">项目案例</a>
+                <a href="#education">学历背景</a>
+                <a href="#skills">核心技能</a>
+                <a href="https://www.linkedin.com" target="_blank" class="nav-linkedin">LinkedIn</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Marketing Specialist</h2>
+            <h1>国际化视野<br>数据与 ROI 双驱动</h1>
+            <p class="tagline">常驻海外多载，精通中、英、意三语。拥有深厚的新能源（光伏/储能）及消费品跨境整合营销经验，擅长用出色的全生命周期项目管理赋能品牌出海业务高效突破。</p>
+            <a href="https://www.linkedin.com" target="_blank" class="linkedin-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                访问我的 LinkedIn 主页
+            </a>
+        </div>
+        
+        <div class="hero-avatar-wrapper">
+            <div class="avatar-glow"></div>
+            <img src="avatar.jpg" alt="Aurora Long" class="hero-avatar">
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">项目案例 Showcase</h2>
+        <div class="bento-grid">
+            
+            <a href="https://www.linkedin.com/posts/saj-genera2025-energystorage-ugcPost-7396848096036540418-fImm/?utm_source=share&utm_medium=member_ios&rcm=ACoAADqKNE0BfFXqQ97LhFGZMyD0LAx1oaTDt_0" target="_blank" class="bento-card full-width flagship-card">
+                <div>
+                    <div class="bento-top">
+                        <div class="bento-tag flagship-tag">🔥 FLAGSHIP · 核心战略板块</div>
+                        <div class="bento-link-badge">查看官方展会动态 ↗</div>
+                    </div>
+                    <div class="bento-title">马德里 Genera 2025 国际展会与葡萄牙 HS3 新品发布会</div>
+                    <div class="bento-desc">作为南欧市场（意大利、西班牙、葡萄牙）全链路活动营销的最高负责人，操盘两项标杆级出海攻坚战。负责跨国线下大型活动的战略规划、全面预算控制、顶级供应商协调以及极具视觉冲击力的样机展示与物料统筹。成功将复杂的分布式储能系统硬核技术指标，转化为触达全渠道的、高度一致且极具转化吸引力的品牌价值主张，在符合高端品牌形象的同时，最大化全展期投资回报（ROI）。</div>
+                    <div class="bento-highlights">
+                        <p>• <strong>大客户与渠道全触点突破：</strong> 高效运作展会前的多维渠道邀约（经销商、本地核心安装商），现场全面主导产品演示、技术宣讲与多方 B2B 利益相关者洽谈。</p>
+                        <p>• <strong>营销技术栈与留存：</strong> 展后统筹数据整理，使用 HubSpot CRM 精细化管理从获客到后续 Newsletter 触达培育的全生命周期线索，高效赋能前端销售转化。</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://www.linkedin.com/posts/andrea-menini-07254514_bess-ai-ugcPost-7394298323697938432-lRmJ?utm_source=share&utm_medium=member_desktop&rcm=ACoAADqKNE0BfFXqQ97LhFGZMyD0LAx1oaTDt_0" target="_blank" class="bento-card wide">
+                <div>
+                    <div class="bento-top">
+                        <div class="bento-tag">新能源 · 本地化峰会</div>
+                        <div class="bento-link-badge">查看 Andrea 互动原文 ↗</div>
+                    </div>
+                    <div class="bento-title">意大利 Franciacorta 工商业储能峰会与渠道联动</div>
+                    <div class="bento-desc"> 紧密承接总部出海战略，统筹南欧市场本地行业趋势，完成多场大中型 Open Day 与储能直播活动。在 Franciacorta 现场活动中，将复杂的工商业储能（BESS）软硬件价值转化为本土客户可“亲身体验”的直观方案，深度推进渠道端的销售转化并增强经销商粘性。</div>
+                    
+                    <div class="testimonial-block">
+                        <span class="testimonial-label">Local Sales Development Leader Feedback：</span>
+                        <p class="testimonial-quote">"Tanto per cambiare, anche oggi si e' parlato di #BESS :-) 让客户亲身体验了我们的 C&I 储能解决方案，更共同探讨了如何携手抓住巨大的市场机遇。"</p>
+                        <span class="testimonial-author">— Andrea Menini (Sales Development)</span>
+                    </div>
+                </div>
+            </a>
+
+            <div class="bento-card">
+                <div>
+                    <div class="bento-top">
+                        <div class="bento-tag">爆款打造 · 海外红人</div>
+                    </div>
+                    <div class="bento-title">1byone 趣味海豹泡泡机</div>
+                    <div class="bento-desc"> 全程主导与 TikTok 达人的内容共创与商务合作。精准筛选并高效联系匹配度极高的海外网红矩阵，全链路把控项目 Brief、报价单与合同规范。成功撬动海外社盟的高爆发布局，直接拉动产品销量爆发式增长。</div>
+                </div>
+            </div>
+
+            <div class="bento-card wide">
+                <div>
+                    <div class="bento-top">
+                        <div class="bento-tag">本土运营 · 销售增长</div>
+                    </div>
+                    <div class="bento-title">Elementbā 沉浸式本地化跨界活动营销</div>
+                    <div class="bento-desc"> 操盘海外主流社媒（Instagram、小红书）的矩阵运营，负责以高阶视觉为主导的内容（Reels / Stories）创作。策划并推出“季节性鸡尾酒菜单”（Winter Spice Series）等多场跨界联名，打造出极高粘性的本土私域流量池。</div>
+                    <div class="bento-highlights">
+                        <p>• <strong>数据增幅：</strong> 结合独特的品牌调性与精准社媒推广，成功驱动门店销售实现 <strong>约 30%</strong> 的强劲增长。</p>
+                        <p>• <strong>裂变效应：</strong> 落地 8 场以上大型主题活动（如中国新年），到场率跃升 <strong>25%</strong>，高效撬动用户自发生成内容（UGC）。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card">
+                <div>
+                    <div class="bento-top">
+                        <div class="bento-tag">跨境电商 · 品牌破圈</div>
+                    </div>
+                    <div class="bento-title">Ninabox 珠宝品牌全球红人联动</div>
+                    <div class="bento-desc"> 深入对接全球垂直细分领域的穿搭及美妆类网红资源。独立把控多平台红人合作项目进度与核心 KPI，通过极具视觉穿透力的开箱与搭配短视频内容进行高频多点触达，全方位提升品牌在海外主要目标市场的品牌认知度与转化效率。</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">工作经历</h2>
+        
+        <div class="glass-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>市场营销专员 (Marketing Specialist)</h3>
+                    <p>SAJ Electric Italy | 意大利米兰</p>
+                </div>
+                <div class="card-date">2025.07 - 2026.02</div>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li> <strong>区域市场策略规划：</strong>总结总部战略与南欧市场本地趋势，制定区域整合营销计划，覆盖新品发布、展会、渠道活动等线上线下全触点。</li>
+                    <li> <strong>活动营销管理：</strong>负责线下市场活动的预算规划、成本控制及供应商协调（包括葡萄牙 HS3 新品发布会、马德里 Genera 2025 展会以及意大利多场 Open Day 活动）。</li>
+                    <li> <strong>渠道协同转化：</strong>与内部多部门（物流、技术、销售）及外部合作伙伴（经销商、安装商、行业 KOL）紧密配合，为销售团队跟进提供长效转化支持。</li>
+                    <li> <strong>调研与数据反馈：</strong>使用 HubSpot CRM 统一管理 Newsletter 获客至跟进的全流程线索，深度分析主流平台社媒数据以持续优化内容策略。</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>市场与活动协调员 (Marketing & Events Coordinator)</h3>
+                    <p>Elementbā | 意大利米兰</p>
+                </div>
+                <div class="card-date">2024.07 - 2025.04</div>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li> 策划推出“季节性鸡尾酒菜单”（如 Winter Spice Series），通过精准社媒推广实现约 30% 销售增长。</li>
+                    <li> 设计执行 8 场以上大型主题活动（中国新年、万圣节），涵盖活动前媒体邀请、高阶视觉文案及多方协调，平均到场率提升约 25%。</li>
+                    <li> 操盘酒吧 Instagram 与小红书账号的日常运营，打造视觉主导型（Reels/Stories）高互动爆款内容，高效撬动 UGC 爆发。</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>市场营销实习生 (Marketing Internship)</h3>
+                    <p>赛文斯 | 中国深圳</p>
+                </div>
+                <div class="card-date">2021.04 - 2021.07</div>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li> 根据不同跨境客户的商业出海需求，深度筛选、精准联系并精细化管理对接匹配的海外 KOL/网红资源。</li>
+                    <li> 独立撰写标准的项目 Brief、商务报价单及合作合同，全程跟踪执行进度，确保核心 KPI 的刚性达成。</li>
+                    <li> 协助制定并优化旨在提升全球曝光度与销售转化的数字营销策略，核心攻坚平台包括 TikTok。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">教育背景</h2>
+        <div class="glass-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>市场营销、企业传播与全球市场学士学位</h3>
+                    <p>米兰比可卡大学 (University of Milan-Bicocca) | 意大利米兰</p>
+                </div>
+                <div class="card-date">2020.10 - 2025.07</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">核心能力</h2>
+        <div class="skills-container">
+            <div class="skill-group">
+                <h3>语言能力 (Languages)</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">中文 (母语)</span>
+                    <span class="skill-tag">英语 (C1)</span>
+                    <span class="skill-tag">意大利语 (B2)</span>
+                    <span class="skill-tag">法语 (A1)</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>数字营销 (Digital Marketing)</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">HubSpot CRM</span>
+                    <span class="skill-tag">线索生成 (Lead Gen)</span>
+                    <span class="skill-tag">社交媒体策略</span>
+                    <span class="skill-tag">Email Newsletter</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>项目管理 (Management)</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">区域市场策略规划</span>
+                    <span class="skill-tag">活动预算与成本控制</span>
+                    <span class="skill-tag">跨国多方利益相关者协同</span>
+                    <span class="skill-tag">海外 KOL/红人运营</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Aurora Long. Powered by Apple Aesthetics & Deep Dark Cyberpunk.</p>
+    </footer>
+
+</body>
+</html>
